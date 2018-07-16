@@ -5,7 +5,7 @@
 
 Name:       %{?scl_prefix}nodejs-readdirp
 Version:    2.1.0
-Release:    2%{?dist}
+Release:    3%{?dist}
 Summary:    Recursive version of Node's fs.readdir with a streaming API
 License:    MIT
 URL:        https://github.com/thlorenz/readdirp
@@ -15,7 +15,7 @@ BuildArch:  noarch
 %if 0%{?fedora} >= 19
 ExclusiveArch: %{nodejs_arches} noarch
 %else
-ExclusiveArch: %{ix86} x86_64 %{arm} noarch
+ExclusiveArch: %{nodejs_arches} noarch
 %endif
 
 BuildRequires:  %{?scl_prefix}nodejs-devel
@@ -58,6 +58,9 @@ cp -pr package.json readdirp.js stream-api.js \
 %{nodejs_sitelib}/readdirp
 
 %changelog
+* Mon May 28 2018 Zuzana Svetlikova <zsvetlik@redhat.com> - 2.1.0-3
+- Resolves: RHBZ#1543198, rebuild for multiarch
+
 * Tue Nov 01 2016 Zuzana Svetlikova <zsvetlik@redhat.com> - 2.1.0-2
 - Remove useless fixdeps
 
